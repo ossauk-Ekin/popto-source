@@ -9,6 +9,8 @@
 //    - the upload notice no longer mentions a "#Postiz" caption
 // 2. privacy_level is only required for direct posts, not for uploads to the TikTok inbox.
 // 3. YouTube asks only for the permissions the app uses.
+// 4. Video drafts for the TikTok inbox are fetched by TikTok from our server (PULL_FROM_URL).
+//    With FILE_UPLOAD they stayed in PROCESSING_UPLOAD and never reached the inbox (15 December 2026).
 const fs = require('fs');
 const path = require('path');
 const APP = process.argv[2] || '/app';
@@ -65,6 +67,8 @@ for (const file of screens) {
     ['no default audience', /\("privacy_level",\{value:"PUBLIC_TO_EVERYONE"\}/, '("privacy_level",{value:""}'],
     ['upload notice', /The content will default to "#Postiz" and you can edit it inside the TikTok app before publishing\./,
       'Add your caption inside the TikTok app, and publish it there within 24 hours.'],
+    ['typo', /After posting you fill find a notification inside your Inbox about your post \(not content studio\)/,
+      "After posting, you'll find a notification about your post in your TikTok inbox (not in TikTok Studio)"],
     ['comments off', /(label:[\w$]+\("label_comments","Allow Comments"\),variant:"hollow",disabled:[\w$]+,\.\.\.[\w$]+\("comment",\{value:)!0\}/, '$1!1}'],
     ['branded needs an audience', /(label:[\w$]+\("label_branded_content","Branded content"\),disabled:)([\w$]+)/,
       (_, a, b) => `${a}${b}||"SELF_ONLY"===${watch}("privacy_level")`],
@@ -86,6 +90,12 @@ for (const app of ['backend', 'orchestrator']) {
   edit(path.join(lib, 'dtos/posts/providers-settings/tiktok.dto.js'), [
     ['audience only for direct posts', /(\(0, class_validator_1\.IsIn\)\(\[\s*'PUBLIC_TO_EVERYONE')/,
       (_, a) => `(0, class_validator_1.ValidateIf)((p) => p.content_posting_method !== 'UPLOAD'),\n    ${a}`],
+  ]);
+  edit(path.join(lib, 'integrations/social/tiktok.provider.js'), [
+    ['pull inbox drafts', /(\n\s*)(const \{ chunkSize, totalChunkCount \} = this\.tiktokChunkPlan\(videoSize \|\| 0\);)/,
+      (_, nl, b) => `${nl}if (this.contentPostingMethod(firstPost) === 'UPLOAD') {` +
+        `${nl}    return { source_info: { source: 'PULL_FROM_URL', video_url: firstPost.media[0].path } };` +
+        `${nl}}${nl}${b}`],
   ]);
   edit(path.join(lib, 'integrations/social/youtube.provider.js'), [
     ['youtube', /\s*'https:\/\/www\.googleapis\.com\/auth\/youtube',/, ''],

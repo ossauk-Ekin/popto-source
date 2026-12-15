@@ -7,6 +7,7 @@
 - `postiz-patch/`: our changes to Postiz. `patch-postiz.js` edits the built files of the official v2.26.0 image, and `Dockerfile` builds the image we run.
   - TikTok posting screen: no default audience, comments off by default, the Music Usage Confirmation line is always shown for direct posts, branded content can't be set to "Self only", and the upload notice has new wording.
   - An audience is only required for direct posts to TikTok, not for uploads to the TikTok inbox.
+  - Video drafts for the TikTok inbox are fetched by TikTok from our server (`PULL_FROM_URL`) instead of uploaded in chunks.
   - YouTube asks only for the permissions the app uses.
 - `theme/`: the CSS, script and icons that give Popto its look. Caddy adds them to each page (`caddy.Dockerfile`).
 
@@ -18,7 +19,7 @@
 To build the same image:
 
 ```bash
-docker build -t popto/postiz:v2.26.0-p1 postiz-patch
+docker build -t popto/postiz:v2.26.0-p2 postiz-patch
 ```
 
 Questions: hello@popto.app
