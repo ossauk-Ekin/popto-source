@@ -270,6 +270,12 @@ body [class~="hover:bg-[#5520CB]"]:hover, body [class~="hover:bg-[#612BD3]"]:hov
 body [class~="text-[#612BD3]"], body [class~="text-[#FC69FF]"] { color: var(--pt-violet-ink) !important; }
 body [class~="border-[#612BD3]"] { border-color: var(--pt-black) !important; }
 
+/* Outlined tick boxes: Postiz draws the tick in white, which can't be seen on our light panels */
+body [class~="border-customColor1"][class~="bg-customColor2"]:has(> div > svg) {
+  background: var(--pt-black) !important; border-color: var(--pt-black) !important; color: var(--pt-lime) !important;
+}
+body [class~="border-customColor1"][class~="bg-customColor2"]:has(> div > svg) * { color: var(--pt-lime) !important; }
+
 /* Theme switch is not used: Popto has one look */
 body div[class="select-none cursor-pointer"]:has(> svg) { display: none !important; }
 
