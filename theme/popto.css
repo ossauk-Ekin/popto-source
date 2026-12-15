@@ -1,0 +1,369 @@
+/* Popto theme layer for Postiz.
+   Loaded on every page by Caddy; Postiz itself is not modified.
+   Direction A "Signal": black chrome, a light work panel, signal-lime
+   highlights, giant grotesque headings and mono meta labels. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --pt-black: #0B0B0C;
+  --pt-raised: #151517;
+  --pt-raised-2: #1A1A1D;
+  --pt-hair-dark: #2E2E33;
+  --pt-dots: #2C2C31;
+  --pt-lime: #C6F432;
+  --pt-lime-hover: #B5E21F;
+  --pt-violet: #5B3DF5;
+  --pt-violet-ink: #4326D9;
+  --pt-coral: #FF5A36;
+  --pt-panel: #FFFFFF;
+  --pt-panel-2: #F4F4F1;
+  --pt-hair: #E4E4E0;
+  --pt-hair-strong: #CFCFC8;
+  --pt-text: #0B0B0C;
+  --pt-text-2: #5F5F66;
+  --pt-on-dark: #FFFFFF;
+  --pt-on-dark-2: #B4B4BA;
+  --pt-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --pt-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --pt-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---- Colour tokens: Postiz light mode mapped onto Direction A ---- */
+:root body.light, :root body.dark {
+  --new-back-drop: rgba(11, 11, 12, 0.62);
+  --new-settings: var(--pt-panel-2);
+  --new-sep: var(--pt-hair);
+  --new-border: var(--pt-hair-strong);
+  --new-bgColor: var(--pt-panel-2);
+  --new-bgColorInner: var(--pt-panel);
+  --new-bgLineColor: var(--pt-hair);
+  --new-textItemFocused: var(--pt-text);
+  --new-textItemBlur: var(--pt-text-2);
+  --new-boxFocused: var(--pt-lime);
+  --new-textColor: 11 11 12;
+  --new-blockSeparator: var(--pt-hair);
+  --new-btn-simple: var(--pt-panel);
+  --new-btn-text: var(--pt-text);
+  --new-btn-primary: var(--pt-black);
+  --new-ai-btn: var(--pt-violet);
+  --new-box-hover: var(--pt-panel-2);
+  --new-table-border: var(--pt-hair-strong);
+  --new-table-header: var(--pt-panel-2);
+  --new-table-text: var(--pt-text-2);
+  --new-table-text-focused: var(--pt-violet-ink);
+  --new-big-strips: #F9F9F6;
+  --new-col-color: #F9F9F6;
+  --new-menu-dots: var(--pt-text-2);
+  --new-menu-hover: var(--pt-text);
+  --menu-shadow: 0 24px 60px rgba(11, 11, 12, 0.22);
+  --popup-color: rgba(11, 11, 12, 0.5);
+  --color-primary: var(--pt-panel-2);
+  --color-secondary: var(--pt-panel);
+  --color-text: var(--pt-text);
+  --color-third: var(--pt-panel);
+  --color-forth: var(--pt-black);
+  --color-seventh: var(--pt-black);
+  --color-input: var(--pt-panel);
+  --color-input-text: var(--pt-text-2);
+  --color-table-border: var(--pt-hair-strong);
+}
+
+/* ---- Type ---- */
+body, body.light, body.dark {
+  font-family: var(--pt-body) !important;
+  background: var(--pt-black) !important;
+  color: var(--pt-text);
+}
+body h1, body h2, body h3,
+body [class*="text-[24px]"], body [class*="text-[28px]"], body [class*="text-[32px]"] {
+  font-family: var(--pt-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+}
+body ::selection { background: var(--pt-lime); color: var(--pt-black); }
+/* Postiz sets its own font on the app root; Popto uses Inter everywhere */
+body [class*="min-h-screen"][class*="min-w-screen"], body [class*="_className"] { font-family: var(--pt-body) !important; }
+/* Mono meta labels, as in Direction A: calendar times and day names */
+body [class~="text-newTableText"] {
+  font-family: var(--pt-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- Main frame: black sidebar, light work panel ---- */
+body [class*="w-[80px]"][class*="bg-newBgColorInner"] {
+  background: transparent !important;
+  color: var(--pt-on-dark-2);
+}
+body [class*="w-[80px]"][class*="bg-newBgColorInner"] a,
+body [class*="w-[80px]"][class*="bg-newBgColorInner"] a * { color: var(--pt-on-dark-2); }
+body [class*="w-[80px]"][class*="bg-newBgColorInner"] a:hover,
+body [class*="w-[80px]"][class*="bg-newBgColorInner"] a:hover * { color: var(--pt-on-dark); }
+body [class*="w-[80px]"] a[class*="rounded-[12px]"] { border-radius: 14px !important; }
+body [class*="w-[80px]"] a[class~="bg-boxFocused"],
+body [class*="w-[80px]"] a[class~="bg-boxFocused"] *,
+body [class*="w-[80px]"] a[class~="bg-boxFocused"]:hover * { color: var(--pt-black) !important; }
+body [class*="w-[80px]"] a[class~="bg-boxFocused"] { font-weight: 600; }
+body .blurMe[class*="bg-newBgLineColor"] {
+  border-radius: 28px !important;
+  overflow: hidden;
+}
+
+/* ---- Buttons ---- */
+body [class~="bg-btnSimple"] {
+  border: 1px solid var(--pt-hair-strong) !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+body [class~="bg-btnSimple"]:hover { border-color: var(--pt-black) !important; }
+body [class~="bg-btnPrimary"], body button[class~="bg-forth"], body [class~="bg-customColor7"] {
+  background: var(--pt-black) !important;
+  color: var(--pt-on-dark) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+body [class~="bg-btnPrimary"] *, body button[class~="bg-forth"] * { color: var(--pt-on-dark) !important; }
+body [class~="bg-btnPrimary"] svg, body button[class~="bg-forth"] svg { color: var(--pt-lime) !important; }
+body [class~="bg-btnPrimary"]:hover, body button[class~="bg-forth"]:hover { background: #26262B !important; }
+/* Composer: Postiz's pink buttons ("Add comment / post", "Post now") become black pills; selected account outline in ink */
+body [class~="bg-[#D82D7E]"], body [class~="bg-[#d82d7e]"] {
+  background-color: var(--pt-black) !important; color: var(--pt-on-dark) !important; border-radius: 999px !important;
+}
+body [class~="bg-[#D82D7E]"] *, body [class~="bg-[#d82d7e]"] * { color: var(--pt-on-dark) !important; }
+body [class~="bg-[#D82D7E]"] svg, body [class~="bg-[#d82d7e]"] svg { color: var(--pt-lime) !important; }
+body [class~="border-[#FC69FF]"], body [class~="border-[#fc69ff]"] { border-color: var(--pt-black) !important; }
+/* Calendar post cards: the strip on top is a quiet grey band, not a heavy black bar */
+body [class~="bg-btnPrimary"][class*="rounded-tl-[10px]"] { background: var(--pt-panel-2) !important; }
+body [class~="bg-btnPrimary"][class*="rounded-tl-[10px]"],
+body [class~="bg-btnPrimary"][class*="rounded-tl-[10px]"] * { color: var(--pt-text) !important; }
+/* "Now" marker on the calendar: a black chip and line, like the Signal design */
+body [class~="bg-newTableTextFocused"] { background-color: var(--pt-black) !important; color: var(--pt-lime) !important; }
+/* Calendar slots: the "+" quick-create button shows only on hover, as a lime circle */
+body .group:hover > [class~="group-hover:bg-btnPrimary"] {
+  background: var(--pt-lime) !important; color: var(--pt-black) !important;
+  border-radius: 999px !important; font-weight: 700;
+}
+
+/* Segmented controls (Day / Week / Month, calendar / list), inputs and selects: pills */
+body [class*="border-newTableBorder"][class*="rounded-[8px]"] { border-radius: 999px !important; }
+/* ...but panels and cards that share those classes (admin stats and errors, filter boxes) keep soft corners */
+body [class*="border-newTableBorder"][class*="rounded-[8px]"]:is([class~="p-[12px]"], [class~="p-[16px]"]),
+body [class*="border-newTableBorder"][class*="rounded-[8px]"][class~="overflow-hidden"]:not([class*="h-["]) { border-radius: 18px !important; }
+body [class~="bg-boxFocused"] { background: var(--pt-lime) !important; color: var(--pt-black) !important; border-radius: 999px; }
+body [class*="border-newTableBorder"] [class~="bg-boxFocused"] { font-weight: 600; }
+
+/* ---- Super admin bar (only the operator sees it): quiet chips instead of orange, green, blue and purple ---- */
+body [class~="bg-forth"][class*="h-[52px]"][class~="border-input"] { border-radius: 18px !important; border-color: var(--pt-hair-dark) !important; }
+body [class*="px-[10px]"][class~="rounded-[4px]"][class~="cursor-pointer"]:is([class~="bg-yellow-600"], [class~="bg-green-700"], [class~="bg-teal-700"], [class~="bg-blue-700"], [class~="bg-purple-700"], [class~="bg-red-700"]) {
+  background: transparent !important; color: var(--pt-on-dark) !important;
+  border: 1px solid var(--pt-hair-dark); border-radius: 999px !important;
+  padding: 5px 12px !important; font-size: 13px; font-weight: 600;
+}
+body [class*="px-[10px]"][class~="rounded-[4px]"][class~="cursor-pointer"]:is([class~="bg-yellow-600"], [class~="bg-green-700"], [class~="bg-teal-700"], [class~="bg-blue-700"], [class~="bg-purple-700"], [class~="bg-red-700"]):hover,
+body [class*="px-[10px]"][class~="rounded-[4px]"][class~="bg-red-500"][class~="cursor-pointer"] {
+  background: var(--pt-lime) !important; color: var(--pt-black) !important; border-color: var(--pt-lime); border-radius: 999px !important; font-weight: 700;
+}
+body [class~="bg-forth"][class*="h-[52px]"][class~="border-input"] button { background: var(--pt-lime) !important; color: var(--pt-black) !important; border-radius: 999px !important; font-weight: 700; }
+body [class~="bg-forth"][class*="h-[52px]"][class~="border-input"] button * { color: var(--pt-black) !important; }
+
+/* ---- Admin stats: the Popto "Platforms" panel (added by popto.js) ---- */
+body .popto-plat {
+  background: var(--pt-panel); border: 1px solid var(--pt-hair); border-radius: 18px;
+  padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; color: var(--pt-text);
+}
+body .popto-plat-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+body .popto-plat-kicker { font-family: var(--pt-mono); font-size: 11px; letter-spacing: .12em; color: var(--pt-text-2); }
+body .popto-plat-big { font-family: var(--pt-display); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+body .popto-plat-big b { font-size: 34px; font-weight: 800; margin-right: 2px; }
+body .popto-plat-sum { font-size: 14px; color: var(--pt-text-2); text-align: right; }
+body .popto-plat-sum b { font-family: var(--pt-display); font-size: 22px; font-weight: 800; color: var(--pt-text); margin-right: 4px; }
+body .popto-plat-sum > span { display: block; font-family: var(--pt-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+body .popto-plat-status { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--pt-text-2); }
+body .popto-plat-head > .popto-plat-status { margin-top: 0; }
+body .popto-plat-refresh {
+  font: 600 12px/1 var(--pt-body); padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--pt-hair-strong); background: var(--pt-panel); color: var(--pt-text);
+}
+body .popto-plat-refresh:hover { border-color: var(--pt-black); }
+body .popto-plat-refresh:disabled { opacity: .5; cursor: default; }
+body .popto-plat-sub { font-family: var(--pt-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--pt-text-2); margin-top: 4px; }
+body .popto-plat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+body .popto-plat-more { display: flex; flex-direction: column; gap: 10px; }
+body .popto-plat-more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+body .popto-plat-more > summary::-webkit-details-marker { display: none; }
+body .popto-plat-more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--pt-hair-strong); font-size: 11px; line-height: 1; }
+body .popto-plat-more[open] > summary::before { content: "–"; }
+body .popto-plat-item {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 8px 10px; border: 1px solid var(--pt-hair); border-radius: 12px; background: var(--pt-panel);
+}
+body .popto-plat-item img { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; flex: none; }
+body .popto-plat-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body .popto-plat-count { font-family: var(--pt-mono); font-size: 12px; color: var(--pt-text-2); white-space: nowrap; }
+body .popto-plat-count.has { color: var(--pt-text); font-weight: 600; }
+body .popto-plat-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--pt-panel-2); color: var(--pt-text-2); flex: none; }
+body .popto-plat-item.is-on .popto-plat-pill { background: var(--pt-lime); color: var(--pt-black); }
+body .popto-plat-item:not(.is-on) { background: var(--pt-panel-2); border-color: transparent; }
+body .popto-plat-item:not(.is-on) img { filter: grayscale(1); opacity: .55; }
+body .popto-plat-item:not(.is-on) .popto-plat-name { color: var(--pt-text-2); font-weight: 500; }
+body .popto-plat-foot { font-size: 12px; color: var(--pt-text-2); margin: 2px 0 0; }
+@media (max-width: 600px) {
+  body .popto-plat-sum { text-align: left; }
+  body .popto-plat-status { justify-content: flex-start; }
+  body .popto-plat-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Toggles and the settings tab marker ---- */
+body [class*="rounded-[100px]"][class~="bg-customColor4"] { background: var(--pt-lime) !important; border-color: var(--pt-lime) !important; }
+body [class*="rounded-[100px]"][class~="bg-customColor4"] [class*="rounded-full"] { background: var(--pt-black) !important; }
+body [class*="group/profile"] > [class*="w-[4px]"] { background: var(--pt-black); }
+body [class*="group/profile"] > [class*="w-[4px]"] > svg { display: none; }
+/* Empty-state art is lavender in Postiz; quiet it down to fit the palette */
+body img[src="/no-channels-colors.svg"] { filter: grayscale(1); opacity: 0.55; }
+
+/* ---- Inputs ---- */
+body input[type="text"], body input[type="email"], body input[type="password"], body input[type="search"],
+body input:not([type]), body textarea, body select {
+  border: 1px solid var(--pt-hair-strong) !important;
+  border-radius: 14px !important;
+  background-color: var(--pt-panel) !important;
+  color: var(--pt-text) !important;
+}
+body input:focus, body textarea:focus, body select:focus {
+  outline: none !important;
+  border-color: var(--pt-black) !important;
+  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.75) !important;
+}
+body input::placeholder, body textarea::placeholder { color: #75757C !important; }
+/* Inputs that sit inside a bordered Postiz wrapper: the wrapper is the field */
+body [class*="border-newTableBorder"]:has(> input) { border-radius: 14px !important; }
+body [class*="border-newTableBorder"]:has(> input) > input {
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+body [class*="border-newTableBorder"]:has(> input):focus-within {
+  border-color: var(--pt-black) !important;
+  box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.75);
+}
+
+/* Keyboard focus that is easy to see */
+body a:focus-visible, body button:focus-visible, body [role="button"]:focus-visible {
+  outline: 3px solid var(--pt-lime) !important;
+  outline-offset: 2px;
+}
+
+/* ---- Modals and menus ---- */
+body [role="dialog"] > div, body .mantine-Modal-content, body [class*="shadow-menu"] {
+  border: 1px solid var(--pt-hair) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 30px 80px rgba(11, 11, 12, 0.35) !important;
+}
+
+/* Postiz's hard-coded purple accents (exact class tokens only, so hover-only classes are not hit) */
+body [class~="bg-[#612BD3]"], body [class~="bg-[#612bd3]"], body [class~="bg-[#7B3FF2]"] {
+  background-color: var(--pt-black) !important; color: var(--pt-on-dark) !important;
+}
+body [class~="bg-[#612BD3]"] *, body [class~="bg-[#612bd3]"] *, body [class~="bg-[#7B3FF2]"] * { color: var(--pt-on-dark) !important; }
+body [class~="bg-[#FC69FF]"] { background-color: var(--pt-violet) !important; color: var(--pt-on-dark) !important; }
+body [class~="hover:bg-[#5520CB]"]:hover, body [class~="hover:bg-[#612BD3]"]:hover { background-color: #26262B !important; color: var(--pt-on-dark) !important; }
+body [class~="text-[#612BD3]"], body [class~="text-[#FC69FF]"] { color: var(--pt-violet-ink) !important; }
+body [class~="border-[#612BD3]"] { border-color: var(--pt-black) !important; }
+
+/* Theme switch is not used: Popto has one look */
+body div[class="select-none cursor-pointer"]:has(> svg) { display: none !important; }
+
+/* ---- Sign-in and sign-up pages (hard-coded dark in Postiz) ---- */
+body [class*="bg-[#0E0E0E]"] {
+  /* Dark tokens for everything on the sign-in pages */
+  --new-textColor: 255 255 255;
+  --new-bgColorInner: var(--pt-black);
+  --new-table-border: var(--pt-hair-dark);
+  --new-textItemBlur: var(--pt-on-dark-2);
+  background-color: var(--pt-black) !important;
+  background-image: radial-gradient(var(--pt-dots) 1.2px, transparent 1.2px) !important;
+  background-size: 26px 26px !important;
+  color: var(--pt-on-dark) !important;
+}
+body [class*="bg-[#1A1919]"] {
+  background: var(--pt-raised) !important;
+  color: var(--pt-on-dark) !important;
+  border: 1px solid var(--pt-hair-dark);
+  border-radius: 28px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+body [class*="bg-[#1A1919]"] h1, body [class*="bg-[#1A1919]"] h2 { color: var(--pt-on-dark) !important; }
+body [class*="bg-[#1A1919]"] label, body [class*="bg-[#1A1919]"] [class*="text-white"],
+body [class*="bg-[#1A1919]"] [class~="text-[14px]"] { color: var(--pt-on-dark-2) !important; }
+/* "OR" between Google and e-mail sign-in: a gap in the line, not a strike-through */
+body [class*="bg-[#1A1919]"] [class*="h-[20px]"][class*="relative"] > [class*="absolute"] {
+  left: 50% !important; width: auto !important; transform: translateX(-50%);
+  padding: 0 14px; background: var(--pt-raised);
+  font: 500 12px/28px var(--pt-mono); letter-spacing: 0.08em; top: -4px;
+}
+body [class*="bg-[#1A1919]"] a { color: var(--pt-lime) !important; text-decoration: none; }
+body [class*="bg-[#1A1919]"] a:hover { text-decoration: underline; }
+body [class*="bg-[#1A1919]"] input {
+  background-color: var(--pt-black) !important;
+  border-color: var(--pt-hair-dark) !important;
+  color: var(--pt-on-dark) !important;
+}
+body [class*="bg-[#1A1919]"] [class*="border-newTableBorder"]:has(> input) { background: var(--pt-black) !important; border-color: var(--pt-hair-dark) !important; }
+body [class*="bg-[#1A1919]"] [class*="border-newTableBorder"]:has(> input):focus-within { border-color: var(--pt-lime) !important; box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.25); }
+body [class*="bg-[#1A1919]"] input::placeholder { color: #8A8A92 !important; }
+body [class*="bg-[#1A1919]"] button[type="submit"],
+body [class*="bg-[#1A1919]"] button[type="submit"] * {
+  background: var(--pt-lime) !important;
+  color: var(--pt-black) !important;
+}
+body [class*="bg-[#1A1919]"] button[type="submit"] { border-radius: 999px !important; font-weight: 600 !important; }
+body [class*="bg-[#1A1919]"] button[type="submit"]:hover,
+body [class*="bg-[#1A1919]"] button[type="submit"]:hover * { background: var(--pt-lime-hover) !important; }
+body [class*="bg-[#1A1919]"] [class~="bg-white"] { border-radius: 999px !important; font-weight: 600; }
+body [class*="bg-[#1A1919]"] [class~="bg-white"], body [class*="bg-[#1A1919]"] [class~="bg-white"] * { color: var(--pt-black) !important; }
+
+/* Right-hand hero on the sign-in pages */
+body [class*="bg-[#0E0E0E]"] > [class*="text-[36px]"] > *:not(.popto-hero) { display: none !important; }
+body .popto-hero {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+  max-width: 640px; padding: 0 40px; text-align: left; color: var(--pt-on-dark);
+}
+body .popto-hero .popto-kicker {
+  display: flex; align-items: center; gap: 10px;
+  font: 500 13px/1.4 var(--pt-mono); letter-spacing: 0.08em; color: var(--pt-lime);
+}
+body .popto-hero .popto-kicker::before {
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pt-lime);
+}
+body .popto-hero h2 {
+  margin: 0; font-size: clamp(56px, 6.4vw, 112px); line-height: 0.9; color: var(--pt-on-dark);
+}
+body .popto-hero .popto-pill {
+  display: inline-block; padding: 0 0.13em 0.07em; border-radius: 0.15em;
+  background: var(--pt-lime); color: var(--pt-black); transform: rotate(-2deg);
+}
+body .popto-hero p { margin: 0; max-width: 470px; font: 400 18px/1.6 var(--pt-body); color: var(--pt-on-dark-2); }
+body .popto-hero .popto-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+body .popto-hero .popto-chips span {
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--pt-hair-dark); background: var(--pt-raised);
+  font: 700 11px/1 var(--pt-mono); letter-spacing: 0.08em; color: var(--pt-on-dark);
+}
+body .popto-hero .popto-chips span:first-child { background: var(--pt-lime); border-color: var(--pt-lime); color: var(--pt-black); }
+
+/* ---- Logo swap, CSS only (React-owned elements are hidden, never removed) ---- */
+/* Sidebar mark: Postiz's 60x60 "P" logo */
+body svg[width="60"][height="60"][viewBox="0 0 60 60"] { visibility: hidden; }
+body :has(> svg[width="60"][height="60"][viewBox="0 0 60 60"]) {
+  background: url('/popto/mark.svg') no-repeat center 8px / 44px 44px;
+}
+/* Wordmark on sign-in pages: Postiz's 101x33 logo */
+body svg[width="101"][height="33"] { display: none !important; }
+body :has(> svg[width="101"][height="33"])::before {
+  content: "popto";
+  display: block;
+  padding-left: 34px;
+  font: 800 30px/1.1 var(--pt-display);
+  letter-spacing: -0.03em;
+  color: var(--pt-on-dark);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6F432' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") no-repeat left center / 24px 24px;
+}
