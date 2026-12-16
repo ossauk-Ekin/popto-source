@@ -307,6 +307,10 @@ body [class*="bg-[#1A1919]"] [class*="h-[20px]"][class*="relative"] > [class*="a
   padding: 0 14px; background: var(--pt-raised);
   font: 500 12px/28px var(--pt-mono); letter-spacing: 0.08em; top: -4px;
 }
+/* "Activate your account": the notes and the resend button were dark text on our dark card */
+body [class*="bg-[#1A1919]"] [class~="text-textColor"] { color: var(--pt-on-dark-2) !important; }
+body [class*="bg-[#1A1919]"] [class~="bg-forth"] { background: var(--pt-lime) !important; border-radius: 999px !important; }
+body [class*="bg-[#1A1919]"] [class~="bg-forth"], body [class*="bg-[#1A1919]"] [class~="bg-forth"] * { color: var(--pt-black) !important; font-weight: 600; }
 body [class*="bg-[#1A1919]"] a { color: var(--pt-lime) !important; text-decoration: none; }
 body [class*="bg-[#1A1919]"] a:hover { text-decoration: underline; }
 body [class*="bg-[#1A1919]"] input {
