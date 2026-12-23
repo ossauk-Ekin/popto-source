@@ -110,6 +110,15 @@ body .blurMe[class*="bg-newBgLineColor"] {
   overflow: hidden;
 }
 
+/* Link to the source code (AGPL), added by popto.js under the sign-in forms and at the bottom of the menu */
+body a.popto-source, body [class*="bg-[#1A1919]"] a.popto-source {
+  display: block; align-self: center; padding: 6px 0;
+  font-size: 13px; line-height: 1.2; text-align: center;
+  color: var(--pt-on-dark-2) !important; text-decoration: none;
+}
+body a.popto-source:hover, body a.popto-source:focus-visible { color: var(--pt-on-dark) !important; text-decoration: underline; }
+body [class*="w-[80px]"] a.popto-source { font-size: 10px; }
+
 /* ---- Buttons ---- */
 body [class~="bg-btnSimple"] {
   border: 1px solid var(--pt-hair-strong) !important;

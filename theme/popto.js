@@ -66,6 +66,25 @@
     });
   }
 
+  // Postiz is AGPL-3.0: everyone who uses Popto must be offered the source code of the version we run.
+  // The link sits under the sign-in forms and at the bottom of the left menu. Do not remove it.
+  var SOURCE_URL = 'https://github.com/ossauk-Ekin/popto-source';
+  function sourceLink() {
+    var nav = document.querySelector('a[href="/launches"]');
+    var menu = nav && nav.closest('[class*="pb-[20px]"]');
+    var form = document.querySelector('[class*="bg-[#1A1919]"] > [class*="max-w-[440px]"]');
+    [menu && menu.lastElementChild, form].forEach(function (box) {
+      if (!box || box.querySelector('.popto-source')) return;
+      var a = document.createElement('a');
+      a.className = 'popto-source';
+      a.href = SOURCE_URL;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'Source code';
+      box.appendChild(a);
+    });
+  }
+
   function renameTitle() {
     if (/Postiz|Gitroom/.test(document.title)) document.title = document.title.replace(/Postiz|Gitroom/g, 'Popto');
   }
@@ -246,6 +265,7 @@
     heroOnSignIn();
     renameText(document.body);
     fixLegalLinks();
+    sourceLink();
     renameTitle();
     adminPlatforms();
   }
